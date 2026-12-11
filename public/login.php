@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'db.php';
+require_once __DIR__ . '/db.php';
 
 // Already logged in? Go straight to dashboard
 if (isset($_SESSION['admin']) && $_SESSION['admin'] === true) {
