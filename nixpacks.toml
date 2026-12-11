@@ -1,5 +1,0 @@
-[phases.setup]
-nixPkgs = ["php81", "php81Packages.composer", "php81Extensions.mysqli", "php81Extensions.pdo_mysql"]
-
-[start]
-cmd = "php -d display_errors=1 -d error_reporting=E_ALL -S 0.0.0.0:$PORT"
