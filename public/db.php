@@ -2,7 +2,7 @@
 // ============================================================
 // LOAD COMPOSER AND ENVIRONMENT VARIABLES
 // ============================================================
-//require_once __DIR__ . '/vendor/autoload.php';
+require_once __DIR__ . '/vendor/autoload.php'; // <-- UNCOMMENTED
 
 use Dotenv\Dotenv;
 
@@ -25,11 +25,11 @@ $db_user = env('DB_USER', env('MYSQLUSER', 'root'));
 $db_pass = env('DB_PASS', env('MYSQLPASSWORD', ''));
 $db_name = env('DB_NAME', env('MYSQLDATABASE', 'thunderbolt_db'));
 
-$conn = new mysqli($db_host, $db_user, $db_pass, $db_name, $db_port);
-
-if ($conn->connect_error) {
-    error_log('DB connection failed: ' . $conn->connect_error);
-    die("Database Connection Failed.");
+// We use try-catch so if it fails, it prints the error instead of a 500 page
+try {
+    $conn = new mysqli($db_host, $db_user, $db_pass, $db_name, $db_port);
+} catch (Exception $e) {
+    die("DATABASE ERROR: " . $e->getMessage());
 }
 
 $conn->set_charset("utf8mb4");
